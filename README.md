@@ -118,9 +118,11 @@ npm install
 3. Setup environtment
 
 create/configure your .env file
+```
 DB_DATABASE=kitchen_inventory
 DB_USERNAME=your_username
 DB_PASSWORD=your_password
+```
 
 4. Prepare database
 
