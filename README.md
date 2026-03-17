@@ -45,9 +45,11 @@ Sale → Trigger Recipe → Ingredients → Record Movement
 
 ## Sample Flow
 Menu: Ayam goreng
+
 Recipe: Ayam x1, Minyak x1
+
 if sales 3 Ayam Goreng:
-1. the system will -3 Ayam and -3 Minyak from Ingredient Stock
+1. the system will do: -3 Ayam and -3 Minyak from Ingredient Stock
 2. Record in movement history
 
 ## Sample UI
@@ -103,6 +105,7 @@ cd kitchen-app
 ```
 
 2. Install dependencies
+
 backend laravel:
 ```
 composer install
@@ -113,16 +116,19 @@ npm install
 ```
 
 3. Setup environtment
+
 create/configure your .env file
 DB_DATABASE=kitchen_inventory
 DB_USERNAME=your_username
 DB_PASSWORD=your_password
 
 4. Prepare database
+
 run XAMPP Apache & MySQL if using XAMPP
 create database then connect to .env named: kitchen_inventory
 
 5. Run the app
+
 Start backend
 ```
 php artisan serve
@@ -133,38 +139,61 @@ npm run dev
 ```
 
 6. Open in browser
+
 http://localhost:8000/
+
 
 If you encounter this error when running `npm run dev`: npm.ps1 cannot be loaded because running scripts is disabled on this system
 run this in powershell as admin:
 ```
 Set-ExecutionPolicy RemoteSigned
 ```
-then Y 
 
 to turn it back off:
 ```
 Set-ExecutionPolicy Restricted
 ```
-then Y
-
 
 ## Database design
 Tables:
-- ingredients
-- menus
-- recipes
-- stock_movements
-- sales
+### ingredients
+- id
+- name
+- stock
+- created_at
+
+### menus
+- id
+- name
+
+### recipes
+- id
+- menu_id
+- ingredient_id
+- qty
+
+### stock_movements
+- id
+- ingredient_id
+- type (IN / OUT)
+- qty
+- note
+- created_at
+
+### sales
+- id
+- menu_id
+- qty
+- created_at
 
 ## Key Highlight
-Real-world inventory system logic
-Recipe-driven stock design
-complete CRUD system with relational data
-Transaction-safe operation (validation for minus and duplicate)
-Auditable stock Movement
-Clean MVC architecture (laravel)
-Modern UI using tailwind
+- Real-world inventory system logic
+- Recipe-driven stock design
+- Complete CRUD system with relational data
+- Transaction-safe operation (validation for minus and duplicate)
+- Auditable stock Movement
+- Clean MVC architecture (laravel)
+- Modern UI using tailwind
 
 ## Tech Stack
 - Backend : PHP Laravel 
